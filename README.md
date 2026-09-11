@@ -155,7 +155,7 @@ Some application commands are configurable in the Hyprland keybinding configurat
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Aurora.git
+git clone https://github.com/suryaprakash217/Aurora.git
 cd Aurora
 ```
 
