@@ -1,32 +1,109 @@
 # Aurora
 
-**A lightweight, animated Hyprland desktop setup for Arch Linux.**
+**A lightweight, animated Wayland desktop experience built with Hyprland and Noctalia.**
 
-Aurora is a personal Hyprland + Noctalia configuration built around a simple goal:
+Aurora V1 is a carefully composed Arch Linux desktop configuration focused on three things:
 
-> **Beautiful without turning the desktop into a giant preset.**
+> **Beautiful enough to feel distinctive. Lightweight enough to stay fast. Simple enough to understand.**
 
-This repository contains the active configuration from the author's current setup, cleaned of old backups and machine-specific paths so it can be shared and adapted by other Arch Linux users.
+Aurora is not a giant preset or a complete Linux distribution. It is a modular desktop experience built from focused components, with its own visual language, interaction model, animations, shell layout, gestures, and automation.
+
+## Why Aurora
+
+Aurora is designed around a simple principle:
+
+**the desktop should feel intentional.**
+
+Instead of collecting dozens of unrelated effects and applications, Aurora combines a small set of well-integrated components into one coherent experience.
+
+V1 combines:
+
+* Hyprland for the compositor and window management
+* Noctalia for the desktop shell
+* Wallpaper-driven theming
+* Glass-style shell surfaces
+* Smooth window and workspace animations
+* Touchpad workspace gestures
+* Mission Control-style Hymission overview
+* Curated desktop widgets
+* Modular Lua configuration
+* Portable installation and automatic backups
 
 ## Features
 
-- Hyprland configured with Lua
-- Noctalia shell with a glass-style panel
-- Bottom bar with workspaces, clock, wallpaper, system monitor, network, brightness, battery and controls
-- 3-finger horizontal workspace swipe
-- Optional 3-finger vertical Hymission gesture
-- Smooth window and workspace animations
-- Dwindle layout
-- Dynamic Noctalia wallpaper colors
-- Clipboard history with `cliphist`
-- Screenshot and annotation shortcuts
-- Smart browser launcher
-- Workspace/window navigation shortcuts
-- Picture-in-picture window rules
-- Full-opacity rules for common applications
-- Minimal, modular configuration
+### Desktop experience
 
-## Repository layout
+* Dark, wallpaper-reactive visual system
+* Vibrant wallpaper-derived colors
+* Glass-style Noctalia panel
+* Capsule-style bottom bar
+* Smart bar auto-hide
+* JetBrainsMono Nerd Font
+* Smooth window, border, fade, and workspace animations
+* Dwindle window layout
+* Floating Noctalia settings window
+* Picture-in-picture window handling
+
+### Shell
+
+The Aurora shell uses Noctalia for:
+
+* Launcher
+* Control Center
+* Notifications
+* Workspace display
+* Clock
+* Wallpaper controls
+* System monitoring
+* Network
+* Brightness
+* Battery
+* Session controls
+* Audio visualization
+* Clipboard access
+* Lock screen
+
+Aurora also includes a curated Noctalia desktop-widget layout with:
+
+* Analog clock
+* Media player
+* Audio visualizer
+* Weather and forecast
+* CPU, RAM, and GPU monitoring
+* Calendar
+* Application launchers
+
+The widget system remains configurable through Noctalia and is kept separate from the main bar.
+
+### Interaction
+
+Aurora provides:
+
+* 3-finger horizontal workspace switching
+* 3-finger vertical Hymission overview
+* Super-key workspace navigation
+* Mouse workspace navigation
+* Directional window focus
+* Window moving and resizing
+* Floating window control
+* Fullscreen control
+* Alt+Tab window cycling
+* Smart browser detection
+
+### Media and utilities
+
+* Clipboard history with `cliphist`
+* Wayland clipboard integration
+* Screenshot capture
+* Region capture
+* Monitor capture
+* Window capture
+* Screenshot annotation with Satty
+* Media-key playback controls
+* Volume controls
+* Brightness controls
+
+## Repository structure
 
 ```text
 Aurora/
@@ -55,21 +132,24 @@ Aurora/
 │   └── packages.txt
 ├── install.sh
 ├── uninstall.sh
-├── .gitignore
+├── AURORA.md
 ├── LICENSE
+├── .gitignore
 └── README.md
 ```
 
 ## Requirements
 
-- Arch Linux
-- Hyprland
-- Wayland session
-- Noctalia
-- A working audio setup for the media/volume shortcuts
-- A touchpad capable of reporting 3-finger gestures for workspace swiping
+Aurora V1 currently targets:
 
-The configuration is **not hardware-specific**, but individual applications referenced by the keybindings are optional.
+* Arch Linux
+* Wayland
+* Hyprland
+* Noctalia
+
+The configuration is designed to avoid hardware-specific Hyprland settings.
+
+Some application commands are configurable in the Hyprland keybinding configuration, while the default V1 configuration references the applications listed above.
 
 ## Installation
 
@@ -80,7 +160,7 @@ git clone https://github.com/YOUR_USERNAME/Aurora.git
 cd Aurora
 ```
 
-Then:
+Then run:
 
 ```bash
 ./install.sh
@@ -88,91 +168,124 @@ Then:
 
 The installer:
 
-1. Installs the required Arch packages.
-2. Backs up existing Aurora-managed configuration.
-3. Copies the Hyprland configuration.
-4. Installs the Noctalia settings.
-5. Replaces the portable home-directory placeholder with your actual `$HOME`.
-6. Leaves unrelated configuration alone.
+1. Verifies that the system is Arch Linux.
+2. Installs Aurora's declared dependencies.
+3. Detects an existing Aurora-managed configuration.
+4. Requests confirmation before replacing an existing configuration.
+5. Creates a timestamped backup.
+6. Installs the Hyprland configuration.
+7. Installs the portable Noctalia configuration.
+8. Restores executable permissions on Aurora scripts.
 
-After installation, log into Hyprland again.
+The installer uses `__AURORA_HOME__` as a portable home-directory placeholder and replaces it with the installing user's home directory.
+
+### Safety
+
+Aurora backs up existing managed configuration before replacing it.
+
+Backups are stored under:
+
+```text
+~/.local/share/aurora-backups/
+```
+
+Use:
+
+```bash
+./install.sh --help
+```
+
+or:
+
+```bash
+./uninstall.sh --help
+```
+
+for command information.
 
 ## Keybindings
 
 ### Applications
 
-| Shortcut | Action |
-|---|---|
-| `Super + Enter` | Terminal |
-| `Super + E` | File manager |
-| `Super + C` | Code |
-| `Super + B` | Browser |
-| `Super + D` | Noctalia launcher |
-| `Super + L` | Lock screen |
-| `Super + T` | Noctalia settings |
-| `Super + S` | Steam |
-| `Super + M` | Music |
-| `Super + P` | Video player |
-| `Super + V` | Clipboard history |
+| Shortcut        | Action            |
+| --------------- | ----------------- |
+| `Super + Enter` | Terminal          |
+| `Super + E`     | File manager      |
+| `Super + C`     | Code editor       |
+| `Super + B`     | Browser           |
+| `Super + D`     | Launcher          |
+| `Super + L`     | Lock screen       |
+| `Super + T`     | Noctalia settings |
+| `Super + S`     | Steam             |
+| `Super + M`     | Music player      |
+| `Super + P`     | Video player      |
+| `Super + V`     | Clipboard history |
 
 ### Windows
 
-| Shortcut | Action |
-|---|---|
-| `Super + Q` | Close |
-| `Super + W` | Toggle floating |
-| `Super + F` | Fullscreen |
-| `Alt + Tab` | Cycle windows |
-| `Super + Arrow` | Focus direction |
-| `Super + Shift + Arrow` | Resize |
-| `Super + Shift + Ctrl + Arrow` | Move/swap |
+| Shortcut                       | Action            |
+| ------------------------------ | ----------------- |
+| `Super + Q`                    | Close window      |
+| `Super + W`                    | Toggle floating   |
+| `Super + F`                    | Toggle fullscreen |
+| `Alt + Tab`                    | Cycle windows     |
+| `Super + Arrow`                | Focus direction   |
+| `Super + Shift + Arrow`        | Resize            |
+| `Super + Shift + Ctrl + Arrow` | Move or swap      |
 
 ### Workspaces
 
-| Shortcut | Action |
-|---|---|
-| `Super + 1..9` | Focus workspace |
-| `Super + 0` | Workspace 10 |
-| `Super + Shift + 1..0` | Move window to workspace |
-| `Super + Ctrl + Left/Right` | Previous/next workspace |
-| `Super + Ctrl + Down` | Empty workspace |
+| Shortcut                          | Action                        |
+| --------------------------------- | ----------------------------- |
+| `Super + 1..9`                    | Focus workspace               |
+| `Super + 0`                       | Focus workspace 10            |
+| `Super + Shift + 1..0`            | Move window to workspace      |
+| `Super + Ctrl + Left/Right`       | Previous/next workspace       |
+| `Super + Ctrl + Down`             | Focus an empty workspace      |
 | `Super + Ctrl + Alt + Left/Right` | Move window across workspaces |
-| `Super + mouse wheel` | Workspace navigation |
-| `3-finger horizontal swipe` | Workspace navigation |
+| `Super + Mouse Wheel`             | Workspace navigation          |
+| `3-finger horizontal swipe`       | Workspace navigation          |
 
 ### Screenshots
 
-| Shortcut | Action |
-|---|---|
-| `Super + Print` | Window |
-| `Alt + Print` | Monitor |
-| `Shift + Print` | Region |
-| `Super + A` | Annotate |
+| Shortcut        | Action              |
+| --------------- | ------------------- |
+| `Super + Print` | Window screenshot   |
+| `Alt + Print`   | Monitor screenshot  |
+| `Shift + Print` | Region screenshot   |
+| `Super + A`     | Annotate screenshot |
 
 ### Media
 
-The standard media keys control playback, volume and brightness.
+Standard media keys control playback, volume, mute, and brightness.
 
 ## Noctalia
 
-The included settings are based on the current Aurora configuration:
+Aurora V1 uses Noctalia as its shell.
 
-- Bottom capsule-style bar
-- Glass transparency
-- Dark theme
-- Wallpaper-generated colors
-- JetBrainsMono Nerd Font
-- Compact launcher
-- Clipboard shortcut in Control Center
-- Gamer Mode and Warp plugins enabled in the current setup
-- Desktop widgets disabled
-- Lock-screen login widget enabled
+The current Aurora configuration includes:
 
-Plugin packages themselves are intentionally **not vendored into this repository**.
+* Bottom capsule-style panel
+* Glass transparency
+* Wallpaper-generated colors
+* Dark theme
+* Vibrant wallpaper color scheme
+* Wallpaper automation
+* Desktop widgets
+* Compact launcher
+* Clipboard shortcut
+* Floating settings window
+* Lock-screen login widget
+* Warp integration
+* Gamer Mode integration
+
+Aurora does not vendor downloaded Noctalia plugin repositories into the project.
 
 ## Hymission
 
-The configuration detects Hymission when it is available:
+Aurora can use Hymission for a Mission Control-style overview.
+
+The configuration detects the plugin conditionally:
 
 ```lua
 if hl.plugin and hl.plugin.hymission then
@@ -180,36 +293,46 @@ if hl.plugin and hl.plugin.hymission then
 end
 ```
 
-This keeps the base configuration usable when Hymission is not installed.
+This keeps the base configuration usable when Hymission is unavailable.
 
 ## Customization
 
-The main files are deliberately separated:
+Aurora is intentionally modular.
 
-- `hypr/keybind.lua` — keyboard shortcuts
-- `hypr/inputs.lua` — keyboard, touchpad and gestures
-- `hypr/windowrules.lua` — application behavior
-- `hypr/animations/default.lua` — animations
-- `hypr/themes/theme.lua` — gaps, borders, blur and decoration
-- `hypr/noctalia/noctalia-colors.lua` — Hyprland colors derived from Noctalia
-- `noctalia/settings.toml` — Noctalia shell configuration
+The main configuration areas are:
 
-## Important
+| File                                | Purpose                               |
+| ----------------------------------- | ------------------------------------- |
+| `hypr/keybind.lua`                  | Keyboard shortcuts                    |
+| `hypr/inputs.lua`                   | Keyboard, touchpad, and gestures      |
+| `hypr/windowrules.lua`              | Application behavior                  |
+| `hypr/animations/default.lua`       | Animations                            |
+| `hypr/themes/theme.lua`             | Gaps, borders, blur, and decoration   |
+| `hypr/noctalia/noctalia-colors.lua` | Hyprland colors derived from Noctalia |
+| `noctalia/settings.toml`            | Noctalia shell configuration          |
 
-This is a **configuration repository**, not a complete Arch Linux distribution.
+## Philosophy
 
-Do not blindly copy every setting into an existing system. Review the package list and configuration before installation, especially if you use another desktop environment, compositor, display manager or shell.
+Aurora V1 follows four principles:
 
-The repository intentionally excludes:
+> **Beautiful.**
+> **Lightweight.**
+> **Responsive.**
+> **Broadly usable.**
 
-- Old configuration backups
-- Personal files
-- Game directories
-- SSH keys
-- Secrets/tokens
-- Browser data
-- Private wallpapers
-- Noctalia's downloaded plugin repositories
+Aurora aims to scale from modest hardware to modern systems without becoming a collection of unnecessary background services, packages, or visual effects.
+
+## What Aurora is not
+
+Aurora is **not**:
+
+* A complete Linux distribution
+* A replacement for Arch Linux
+* A giant all-in-one rice
+* A collection of every available desktop tweak
+* A bundled collection of personal files or applications
+
+It is a focused desktop configuration designed to be understandable, customizable, and reproducible.
 
 ## License
 
