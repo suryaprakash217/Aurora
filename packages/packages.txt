@@ -1,0 +1,34 @@
+# Core desktop
+hyprland
+noctalia
+quickshell
+kitty
+dolphin
+code
+jq
+bash
+
+# Clipboard / Wayland utilities
+cliphist
+wl-clipboard
+wl-clip-persist
+
+# Screenshots / annotation
+hyprshot
+grim
+slurp
+satty
+
+# Media / controls
+mpv
+playerctl
+pamixer
+brightnessctl
+
+# Session / audio
+gnome-keyring
+easyeffects
+
+# Optional apps referenced by the config
+steam
+quodlibet

@@ -1,0 +1,25 @@
+# Local backups
+*.backup
+*.bak
+*.old
+backups/
+
+# Personal files
+*.key
+*.pem
+*.token
+.env
+.env.*
+*.secret
+
+# Runtime/cache
+.cache/
+*.log
+
+# Editors
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
