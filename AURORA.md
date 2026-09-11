@@ -12,7 +12,7 @@ Aurora is built around Hyprland and Noctalia, with a focus on a cohesive visual 
 * Noctalia shell configuration
 * Noctalia-derived Hyprland colors
 * Wallpaper automation and wallpaper-driven theming
-* Desktop widget configuration
+* Optional desktop widget configuration
 * Noctalia lock-screen configuration
 * Package requirements used by the configuration
 
@@ -27,9 +27,9 @@ Aurora is built around Hyprland and Noctalia, with a focus on a cohesive visual 
 
 ## Desktop widgets
 
-Aurora V1 uses Noctalia's desktop widget system as an optional desktop surface.
+Aurora V1 includes an optional Noctalia desktop widget surface. Widgets are not required for the core Aurora experience.
 
-The repository contains the curated Aurora widget layout, including:
+The repository contains an optional curated Aurora widget layout, including:
 
 * Analog clock
 * Media player
@@ -45,7 +45,7 @@ The widget configuration is stored in:
 noctalia/settings.toml
 ```
 
-The desktop widget layout is intentionally kept separate from Aurora's bottom bar and other Noctalia shell surfaces.
+The desktop widget layout is intentionally kept separate from Aurora's core shell surfaces and can be disabled without affecting the main desktop experience.
 
 ## Noctalia settings window
 
@@ -87,11 +87,11 @@ Aurora currently integrates with:
 
 * Warp
 * Gamer Mode
-* Hymission when available
+* Optional Hymission integration
 
 Plugin repositories themselves are not bundled into Aurora.
 
-Hymission is detected conditionally so the base configuration remains functional when the plugin is unavailable.
+Hymission is detected conditionally, so the base Aurora configuration remains functional when the plugin is unavailable.
 
 ## Current V1 structure
 

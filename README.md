@@ -24,8 +24,8 @@ V1 combines:
 * Glass-style shell surfaces
 * Smooth window and workspace animations
 * Touchpad workspace gestures
-* Mission Control-style Hymission overview
-* Curated desktop widgets
+* Mission Control-style overview when Hymission is available
+* Optional curated desktop widgets
 * Modular Lua configuration
 * Portable installation and automatic backups
 
@@ -37,7 +37,6 @@ V1 combines:
 * Vibrant wallpaper-derived colors
 * Glass-style Noctalia panel
 * Capsule-style bottom bar
-* Smart bar auto-hide
 * JetBrainsMono Nerd Font
 * Smooth window, border, fade, and workspace animations
 * Dwindle window layout
@@ -63,7 +62,7 @@ The Aurora shell uses Noctalia for:
 * Clipboard access
 * Lock screen
 
-Aurora also includes a curated Noctalia desktop-widget layout with:
+Aurora includes an optional curated Noctalia desktop-widget layout with:
 
 * Analog clock
 * Media player
@@ -73,14 +72,14 @@ Aurora also includes a curated Noctalia desktop-widget layout with:
 * Calendar
 * Application launchers
 
-The widget system remains configurable through Noctalia and is kept separate from the main bar.
+The widget system is optional, configurable through Noctalia, and kept separate from Aurora's core shell experience.
 
 ### Interaction
 
 Aurora provides:
 
 * 3-finger horizontal workspace switching
-* 3-finger vertical Hymission overview
+* 3-finger vertical Mission Control-style overview when Hymission is available
 * Super-key workspace navigation
 * Mouse workspace navigation
 * Directional window focus

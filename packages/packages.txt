@@ -10,6 +10,7 @@ bash
 
 # Clipboard / Wayland utilities
 cliphist
+wofi
 wl-clipboard
 
 # Screenshots / annotation
