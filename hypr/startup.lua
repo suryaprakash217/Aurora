@@ -7,11 +7,7 @@ local env = {
     "ELECTRON_OZONE_PLATFORM_HINT,wayland",
 }
 
-local exec_once = {
-    "gnome-keyring-daemon --start --components=secrets",
-    "wl-clip-persist --clipboard regular",
-    "sh -c 'sleep 3 && easyeffects --gapplication-service'",
-}
+local exec_once = {}
 
 for _, item in ipairs(env) do
     local key, value = item:match("^([^,]+),(.+)$")
