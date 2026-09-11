@@ -1,36 +1,137 @@
-# Aurora source snapshot
+# Aurora V1 source snapshot
 
-This repository was assembled from the active configuration in the author's
-current Arch Linux setup.
+This repository contains the current Aurora V1 desktop configuration for Arch Linux.
 
-Included:
-- active Hyprland Lua modules
-- active Hyprland scripts
-- active Noctalia settings
-- Noctalia-derived Hyprland colors
-- package requirements inferred from the active configuration
+Aurora is built around Hyprland and Noctalia, with a focus on a cohesive visual identity, smooth interaction, and a lightweight desktop experience.
 
-Excluded:
-- historical backups
-- downloaded plugin repositories
-- private/personal files
-- machine-specific absolute home paths
+## Included
+
+* Hyprland Lua configuration
+* Hyprland animations, themes, inputs, keybindings, and window rules
+* Aurora utility scripts
+* Noctalia shell configuration
+* Noctalia-derived Hyprland colors
+* Wallpaper automation and wallpaper-driven theming
+* Desktop widget configuration
+* Noctalia lock-screen configuration
+* Package requirements used by the configuration
+
+## Excluded
+
+* Historical configuration backups
+* Downloaded plugin repositories
+* Private or personal files
+* Secrets, tokens, and credentials
+* Machine-specific absolute home paths
+* Runtime-generated Noctalia state
 
 ## Desktop widgets
 
-Aurora now enables a curated desktop widget layout using Noctalia v5 desktop widgets. It keeps the existing bar, Control Center, launcher, notifications, lock screen and other shell surfaces intact.
+Aurora V1 uses Noctalia's desktop widget system as an optional desktop surface.
 
-The default desktop layout includes:
-- analog clock
-- MPRIS media player
-- animated audio visualizer
-- weather + short forecast
-- CPU, RAM and GPU gauges
-- calendar
-- app launcher cards for Steam, Code, Dolphin and the browser
+The repository contains the curated Aurora widget layout, including:
 
-Use `SUPER + G` or `noctalia msg desktop-widgets-toggle-edit` to enter Noctalia's widget editor and reposition/resize the cards. The declarative layout lives in `noctalia/settings.toml`.
+* Analog clock
+* Media player
+* Audio visualizer
+* Weather and forecast
+* CPU, RAM, and GPU monitoring
+* Calendar
+* Application launchers
+
+The widget configuration is stored in:
+
+```text
+noctalia/settings.toml
+```
+
+The desktop widget layout is intentionally kept separate from Aurora's bottom bar and other Noctalia shell surfaces.
 
 ## Noctalia settings window
 
-Hyprland now treats `dev.noctalia.Noctalia` as a floating settings window, centered at 1000x700 with a 720x520 minimum and 1500x980 maximum. `persistent_size = true` keeps the user's resized dimensions across future opens. This is intentionally not pinned, so it behaves like the reference floating settings window on the current workspace while the applications underneath remain open.
+Aurora treats the Noctalia settings application as a floating window:
+
+```text
+Class: dev.noctalia.Noctalia
+Size: 750 × 750
+```
+
+It is intentionally not pinned, allowing the rest of the desktop to remain visible behind it.
+
+## Wallpaper and theming
+
+Aurora uses Noctalia's wallpaper system for its visual identity.
+
+The configuration supports:
+
+* A dedicated wallpaper directory
+* Per-monitor wallpaper directories
+* Wallpaper transitions at startup
+* Automatic wallpaper rotation
+* Wallpaper-derived colors
+* A vibrant wallpaper color scheme
+
+The repository uses the portable placeholder:
+
+```text
+__AURORA_HOME__
+```
+
+The installer replaces this with the installing user's home directory.
+
+Runtime wallpaper state is managed by Noctalia and is not treated as part of Aurora's source history.
+
+## Plugins
+
+Aurora currently integrates with:
+
+* Warp
+* Gamer Mode
+* Hymission when available
+
+Plugin repositories themselves are not bundled into Aurora.
+
+Hymission is detected conditionally so the base configuration remains functional when the plugin is unavailable.
+
+## Current V1 structure
+
+```text
+Aurora/
+├── hypr/
+│   ├── hyprland.lua
+│   ├── inputs.lua
+│   ├── keybind.lua
+│   ├── monitors.lua
+│   ├── startup.lua
+│   ├── windowrules.lua
+│   ├── animations.lua
+│   ├── animations/
+│   │   └── default.lua
+│   ├── noctalia/
+│   │   └── noctalia-colors.lua
+│   ├── themes/
+│   │   └── theme.lua
+│   ├── Scripts/
+│   │   ├── browser-launcher.sh
+│   │   └── workspace.sh
+│   └── scripts/
+│       └── show-desktop.sh
+├── noctalia/
+│   └── settings.toml
+├── packages/
+│   └── packages.txt
+├── install.sh
+├── uninstall.sh
+├── .gitignore
+├── LICENSE
+├── AURORA.md
+└── README.md
+```
+
+## V1 principle
+
+Aurora V1 is intended to remain:
+
+> **Beautiful, lightweight, responsive, and broadly usable.**
+
+The project favors a modular configuration over a large all-in-one preset.
