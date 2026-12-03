@@ -321,18 +321,6 @@ Aurora V1 follows four principles:
 
 Aurora aims to scale from modest hardware to modern systems without becoming a collection of unnecessary background services, packages, or visual effects.
 
-## What Aurora is not
-
-Aurora is **not**:
-
-* A complete Linux distribution
-* A replacement for Arch Linux
-* A giant all-in-one rice
-* A collection of every available desktop tweak
-* A bundled collection of personal files or applications
-
-It is a focused desktop configuration designed to be understandable, customizable, and reproducible.
-
 ## License
 
 MIT. See `LICENSE`.
