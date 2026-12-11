@@ -48,15 +48,6 @@ hl.gesture({
 
 
 -- =========================================================
--- HYM﻿ISSION
---
--- Hymission is loaded after the initial Hyprland config pass.
--- On the first pass this condition is false, so there is no
--- startup error.
---
--- After hyprpm reloads the plugin, startup.lua performs a
--- second Hyprland reload and this block becomes available.
--- =========================================================
 
 if hl.plugin and hl.plugin.hymission then
     hl.plugin.hymission.gesture({
